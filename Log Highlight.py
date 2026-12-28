@@ -116,7 +116,8 @@ def get_log_extension():
 def get_log_name(view):
     if view.name() == "":
         isfile = True
-        _name  = view.file_name()
+        # A manual highlight on an untitled buffer should use the .log rules.
+        _name  = view.file_name() or "untitled.log"
     else:
         isfile = False
         _name  = view.name()
